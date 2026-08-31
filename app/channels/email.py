@@ -23,7 +23,7 @@ class EmailChannel:
         destination = request.customer.email or ""
         template = self._env.get_template("order_status_email.html")
         body = template.render(order_id=request.order_id, status=request.status.value.replace("_", " "))
-        subject = request.metadata.get("email_subject", f"Robobites order {request.order_id}")
+        subject = request.metadata.get("email_subject", f"Caldova order {request.order_id}")
         delivery = deliver_email(self._settings.email_from, destination, subject, body) if destination else None
         detail = f"from={self._settings.email_from}; delivery={delivery}; bytes={len(body.encode('utf-8'))}"
         return DispatchRecord(

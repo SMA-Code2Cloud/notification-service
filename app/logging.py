@@ -3,10 +3,10 @@ import sys
 
 
 def configure_logging() -> None:
-    root = logging.getLogger("robobites.notifications")
+    root = logging.getLogger("caldova.notifications")
     if root.handlers:
         return
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
     root.addHandler(handler)
-    root.setLevel(logging.INFO)
+    root.setLevel(logging.INFO)
